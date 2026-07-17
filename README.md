@@ -35,8 +35,9 @@ OpenCore EFI configuration for running macOS Tahoe (macOS 26) on the **ASUS ROG 
 *   **Audio:** Internal speakers and headphone jack work properly.
 *   **USB Ports:** All USB 2.0 / USB 3.0 ports mapped and functional.
 
-### 🚫 What Doesn't Work
+### 🚫 What Doesn't Work / Disabled
 *   **Nvidia dGPU (GTX 950M):** Unsupported due to macOS lacking Nvidia Optimus support. Kept disabled for maximum battery life and lower heat.
+*   **Battery Status/Indicator:** Currently disabled (`SMCBatteryManager.kext` is set to `False` in `config.plist`).
 
 ---
 
