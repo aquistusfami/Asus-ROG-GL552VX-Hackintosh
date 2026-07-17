@@ -30,13 +30,14 @@ OpenCore EFI configuration for running macOS Tahoe (macOS 26) on the **ASUS ROG 
 ###  What Works
 *   **Graphics Acceleration (QE/CI):** Full 1536MB VRAM recognized, transparent Dock, and smooth UI animations.
 *   **HDMI Display Output:** Works perfectly by connecting the HDMI cable after booting to the Desktop (Hotplug). Screen tearing/flickering is resolved via the `igfxagdc=0` boot argument.
-*   **Keyboard & Touchpad:** Keyboard and multi-touch gestures work smoothly via VoodooPS2.
+*   **Keyboard:** Keyboard works smoothly via `VoodooPS2Controller.kext`.
 *   **Networking:** Wi-Fi (via HeliPort/itlwm) and Ethernet (LAN) work out of the box.
 *   **Audio:** Internal speakers and headphone jack work properly.
 *   **USB Ports:** All USB 2.0 / USB 3.0 ports mapped and functional.
 
 ### 🚫 What Doesn't Work / Disabled
 *   **Nvidia dGPU (GTX 950M):** Unsupported due to macOS lacking Nvidia Optimus support. Kept disabled for maximum battery life and lower heat.
+*   **Touchpad (Trackpad):** Disabled / Not working. (ASUS GL552VX utilizes an I2C-HID trackpad which requires the VoodooI2C suite and GPIO pinning to function. It is currently excluded from this EFI).
 *   **Battery Status/Indicator:** Currently disabled (`SMCBatteryManager.kext` is set to `False` in `config.plist`).
 
 ---
